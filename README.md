@@ -91,6 +91,18 @@ Possible future improvements include:
 - SQLite database support
 - Web-based user interface
 
+
+## Tests
+
+The project includes automated unit tests using pytest.
+
+All 9 tests currently pass successfully.
+
+To run the tests:
+
+```bash
+pytest
+
 ## Author
 
 Milad Pourjamshid
