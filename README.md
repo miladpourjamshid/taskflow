@@ -1,110 +1,107 @@
 # TaskFlow
 
-TaskFlow is a Python command-line application designed to help users organize and manage their daily tasks efficiently.
+> A modular Python command-line task and project management application.
+
+TaskFlow is a practical Python application for organizing projects and tasks from the command line. It demonstrates modular application design, local persistence, validation, logging, reporting, filtering, sorting, backups, and automated testing.
+
+## Why this project
+
+I built TaskFlow to move beyond isolated Python exercises and practice designing a small application with separate responsibilities, persistent data, reusable utilities, and testable components.
 
 ## Features
 
-- Create and manage projects
-- Add and manage tasks
-- Organize tasks by project
-- Update task information
-- Mark tasks as completed
-- Store data locally using JSON
-- Load saved data when the application starts
+- Create, view, edit, search, and delete projects
+- Create, edit, delete, and organize tasks by project
+- Change task status: Todo, In Progress, or Done
+- Set task priority and deadlines
+- Filter and search tasks by multiple criteria
+- Sort tasks by deadline or priority
+- Generate project and task reports
+- Export reports to text files
+- Back up local application data
+- Persist data locally using JSON
 - Input validation and error handling
-- Logging for important application events
+- Application event logging
 - Modular Python architecture
+- Automated unit tests with pytest
 
-## Project Structure
+## Architecture
 
+The application separates responsibilities across focused modules:
+
+```text
 TaskFlow/
-├── data/
-│   ├── projects.json
-│   └── tasks.json
-├── logger.py
-├── main.py
-├── project_manager.py
-├── storage.py
-├── task_manager.py
-├── utils.py
-├── DESIGN.md
-├── README.md
-└── .gitignore
+├── data/                  # Local application data
+├── main.py                # Application entry point and reports
+├── project_manager.py     # Project operations
+├── task_manager.py        # Task operations
+├── storage.py             # JSON persistence
+├── logger.py              # Application event logging
+├── utils.py               # Shared input/output helpers
+├── tests/                 # Automated tests (where applicable)
+├── DESIGN.md              # Design decisions and architecture notes
+└── README.md              # Project documentation
+```
 
 ## Technologies
 
 - Python 3
-- JSON
-- File I/O
+- pytest
+- JSON / file I/O
 - Exception handling
 - Logging
 - Modular programming
 
-## How to Run
+## Getting Started
 
-Make sure Python 3 is installed.
+### Requirements
 
-Clone the repository:
+- Python 3.10+
+- pip
 
-    git clone https://github.com/miladpourjamshid/taskflow.git
-
-Navigate to the project directory:
-
-    cd taskflow
-
-Run the application:
-
-    python3 main.py
-
-## Data Storage
-
-TaskFlow stores application data locally in JSON files inside the data directory.
-
-This allows projects and tasks to remain available when the application is closed and started again.
-
-## Project Goals
-
-The goal of TaskFlow is to demonstrate practical Python programming skills through a complete command-line application.
-
-The project demonstrates:
-
-- Functions and modular design
-- Lists and dictionaries
-- File input and output
-- JSON data storage
-- Input validation
-- Exception handling
-- Logging
-- Separation of responsibilities
-- Building a practical Python application
-
-## Future Improvements
-
-Possible future improvements include:
-
-- Task priorities
-- Due dates
-- Task search
-- Task sorting
-- Improved command-line interface
-- Unit tests
-- SQLite database support
-- Web-based user interface
-
-
-## Tests
-
-The project includes automated unit tests using pytest.
-
-All 9 tests currently pass successfully.
-
-To run the tests:
+### Run locally
 
 ```bash
-pytest
+git clone https://github.com/miladpourjamshid/taskflow.git
+cd taskflow
+python3 main.py
+```
+
+### Run tests
+
+```bash
+python3 -m pytest
+```
+
+## Data storage
+
+TaskFlow stores projects and tasks as JSON files in the local `data/` directory. This keeps the application lightweight and easy to inspect without requiring an external database.
+
+## Engineering concepts demonstrated
+
+- Separation of concerns
+- Reusable functions and modules
+- Input validation
+- Defensive error handling
+- Persistent local storage
+- Logging and operational events
+- Search, filtering, and sorting
+- Reporting and data aggregation
+- Automated testing
+
+## Future improvements
+
+Potential next steps include:
+
+- SQLite or PostgreSQL persistence
+- REST API with FastAPI
+- Web interface
+- Authentication and user accounts
+- Richer test coverage and fixtures
+- CI quality gates and coverage reporting
 
 ## Author
 
-Milad Pourjamshid
+**Milad Pourjamshid**
 
 GitHub: https://github.com/miladpourjamshid
