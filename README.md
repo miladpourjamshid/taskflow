@@ -2,6 +2,8 @@
 
 > A modular Python command-line task and project management application.
 
+[![Tests](https://github.com/miladpourjamshid/taskflow/actions/workflows/tests.yml/badge.svg)](https://github.com/miladpourjamshid/taskflow/actions/workflows/tests.yml)
+
 TaskFlow is a practical Python application for organizing projects and tasks from the command line. It demonstrates modular application design, local persistence, validation, logging, reporting, filtering, sorting, backups, and automated testing.
 
 ## Why this project
@@ -27,8 +29,6 @@ I built TaskFlow to move beyond isolated Python exercises and practice designing
 
 ## Architecture
 
-The application separates responsibilities across focused modules:
-
 ```text
 TaskFlow/
 ├── data/                  # Local application data
@@ -38,7 +38,7 @@ TaskFlow/
 ├── storage.py             # JSON persistence
 ├── logger.py              # Application event logging
 ├── utils.py               # Shared input/output helpers
-├── tests/                 # Automated tests (where applicable)
+├── test_taskflow.py       # Automated tests
 ├── DESIGN.md              # Design decisions and architecture notes
 └── README.md              # Project documentation
 ```
@@ -51,6 +51,7 @@ TaskFlow/
 - Exception handling
 - Logging
 - Modular programming
+- GitHub Actions
 
 ## Getting Started
 
@@ -70,8 +71,10 @@ python3 main.py
 ### Run tests
 
 ```bash
-python3 -m pytest
+python3 -m pytest -q
 ```
+
+Tests also run automatically on pushes and pull requests through GitHub Actions.
 
 ## Data storage
 
@@ -88,6 +91,7 @@ TaskFlow stores projects and tasks as JSON files in the local `data/` directory.
 - Search, filtering, and sorting
 - Reporting and data aggregation
 - Automated testing
+- Continuous integration
 
 ## Future improvements
 
@@ -98,7 +102,7 @@ Potential next steps include:
 - Web interface
 - Authentication and user accounts
 - Richer test coverage and fixtures
-- CI quality gates and coverage reporting
+- Test coverage reporting
 
 ## Author
 
