@@ -77,7 +77,7 @@ def edit_task():
             print(f"Editing Task: {t['title']}")
             title = utils.get_valid_input(f"New title (previous: {t['title']}): ", allow_empty=True)
             description = utils.get_valid_input(f"New description (previous: {t['description']}): ", allow_empty=True)
-            priority_input = utils.get_valid_input(f"New priority (Low/Medium/High) (previous: {t['priority']}): ", valid_options=["Low", "Medium", "High", ""])
+            priority_input = utils.get_valid_input(f"New priority (Low/Medium/High) (previous: {t['priority']}): ", valid_options=["Low", "Medium", "High"], allow_empty=True)
             deadline = utils.get_valid_date(f"New deadline (YYYY-MM-DD) (previous: {t['deadline']}): ", allow_empty=True)
 
             if title:

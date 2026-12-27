@@ -38,8 +38,8 @@ TaskFlow/
 ├── storage.py             # JSON persistence
 ├── logger.py              # Application event logging
 ├── utils.py               # Shared input/output helpers
-├── test_taskflow.py       # Automated tests
-├── DESIGN.md              # Design decisions and architecture notes
+├── test_taskflow.py       # Unit tests
+├── test_data_integrity.py # End-to-end tests for saved data
 └── README.md              # Project documentation
 ```
 
