@@ -1,4 +1,5 @@
 import os
+from datetime import datetime
 
 
 def clear_screen():
@@ -25,6 +26,20 @@ def get_valid_input(prompt, valid_options=None, allow_empty=False):
             print(f"Invalid input. Valid options: {', '.join(valid_options)}")
             continue
         return value
+
+
+def get_valid_date(prompt, allow_empty=False):
+    while True:
+        value = get_valid_input(prompt, allow_empty=allow_empty)
+        if not value:
+            return value
+        try:
+            # Deadlines are compared as text, so require the zero-padded form.
+            if datetime.strptime(value, "%Y-%m-%d").date().isoformat() == value:
+                return value
+        except ValueError:
+            pass
+        print("Invalid date. Use YYYY-MM-DD, for example 2026-01-31.")
 
 
 def get_yes_no(prompt):
