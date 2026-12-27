@@ -1,5 +1,5 @@
 from datetime import datetime
-from storage import load_projects, save_projects
+from storage import load_projects, load_tasks, save_projects, save_tasks
 from logger import log_event
 import utils
 
@@ -119,10 +119,21 @@ def delete_project():
 
     for i, p in enumerate(projects):
         if p["id"] == pid:
-            if utils.get_yes_no(f"Are you sure you want to delete '{p['name']}'? (y/n): "):
+            tasks = load_tasks()
+            remaining_tasks = [t for t in tasks if t["project_id"] != pid]
+            task_count = len(tasks) - len(remaining_tasks)
+            if utils.get_yes_no(
+                f"Are you sure you want to delete '{p['name']}' and its {task_count} task(s)? (y/n): "
+            ):
                 removed = projects.pop(i)
-                save_projects(projects)
-                log_event(f"DELETE PROJECT [{pid}] {removed['name']}")
+                if not save_tasks(remaining_tasks):
+                    print("Error deleting project.")
+                    return
+                if not save_projects(projects):
+                    save_tasks(tasks)
+                    print("Error deleting project.")
+                    return
+                log_event(f"DELETE PROJECT [{pid}] {removed['name']} ({task_count} task(s))")
                 print("Project deleted successfully.")
             else:
                 print("Operation cancelled.")

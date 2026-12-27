@@ -4,7 +4,7 @@ import io
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 
 from datetime import datetime
-from storage import load_projects, load_tasks
+from storage import StorageError, load_projects, load_tasks
 from logger import log_event
 from project_manager import project_menu, get_project_name
 from task_manager import task_menu
@@ -198,22 +198,28 @@ def main():
 
         choice = utils.get_valid_input("Your choice: ", valid_options=["1", "2", "3", "4", "5", "6", "7", "8"])
 
-        if choice == "1":
-            project_menu()
-        elif choice == "2":
-            task_menu()
-        elif choice == "3":
-            from task_manager import filter_tasks
-            filter_tasks()
-        elif choice == "4":
-            show_reports()
-        elif choice == "5":
-            export_report()
-        elif choice == "6":
-            sort_tasks()
-        elif choice == "7":
-            backup_data()
-        elif choice == "8":
+        try:
+            if choice == "1":
+                project_menu()
+            elif choice == "2":
+                task_menu()
+            elif choice == "3":
+                from task_manager import filter_tasks
+                filter_tasks()
+            elif choice == "4":
+                show_reports()
+            elif choice == "5":
+                export_report()
+            elif choice == "6":
+                sort_tasks()
+            elif choice == "7":
+                backup_data()
+        except StorageError as exc:
+            log_event(f"STORAGE ERROR {exc}")
+            print(exc)
+            print("Nothing was changed. Repair the file or restore a copy from 'data/backup'.")
+
+        if choice == "8":
             log_event("PROGRAM END")
             print("Goodbye!")
             break

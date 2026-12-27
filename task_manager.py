@@ -40,7 +40,7 @@ def add_task():
     title = utils.get_valid_input("Task title: ")
     description = utils.get_valid_input("Description: ", allow_empty=True)
     priority = utils.get_valid_input("Priority (Low/Medium/High): ", valid_options=["Low", "Medium", "High"])
-    deadline = utils.get_valid_input("Deadline (YYYY-MM-DD): ")
+    deadline = utils.get_valid_date("Deadline (YYYY-MM-DD): ")
 
     tasks = load_tasks()
     task = {
@@ -78,7 +78,7 @@ def edit_task():
             title = utils.get_valid_input(f"New title (previous: {t['title']}): ", allow_empty=True)
             description = utils.get_valid_input(f"New description (previous: {t['description']}): ", allow_empty=True)
             priority_input = utils.get_valid_input(f"New priority (Low/Medium/High) (previous: {t['priority']}): ", valid_options=["Low", "Medium", "High", ""])
-            deadline = utils.get_valid_input(f"New deadline (YYYY-MM-DD) (previous: {t['deadline']}): ", allow_empty=True)
+            deadline = utils.get_valid_date(f"New deadline (YYYY-MM-DD) (previous: {t['deadline']}): ", allow_empty=True)
 
             if title:
                 t["title"] = title

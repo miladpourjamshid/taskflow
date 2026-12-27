@@ -80,6 +80,8 @@ Tests also run automatically on pushes and pull requests through GitHub Actions.
 
 TaskFlow stores projects and tasks as JSON files in the local `data/` directory. This keeps the application lightweight and easy to inspect without requiring an external database.
 
+If a data file is damaged, TaskFlow reports it and leaves the file unchanged so it can be repaired or restored from `data/backup/`. Deleting a project also deletes its tasks, after a confirmation that shows how many there are.
+
 ## Engineering concepts demonstrated
 
 - Separation of concerns
