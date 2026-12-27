@@ -22,7 +22,7 @@ def get_valid_input(prompt, valid_options=None, allow_empty=False):
         if not value and not allow_empty:
             print("Input cannot be empty.")
             continue
-        if valid_options and value not in valid_options:
+        if value and valid_options and value not in valid_options:
             print(f"Invalid input. Valid options: {', '.join(valid_options)}")
             continue
         return value

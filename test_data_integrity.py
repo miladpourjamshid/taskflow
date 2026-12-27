@@ -82,6 +82,19 @@ def test_edit_task_keeps_deadline_when_left_empty(app):
     assert (task["title"], task["deadline"]) == ("Renamed", "2027-01-01")
 
 
+def test_edit_task_keeps_priority_when_left_empty(app):
+    result = run(app, "2", "3", "1", "Renamed", "", "", "", "", "8", "", "8")
+    assert result.returncode == 0, result.stderr
+    task = read(app, "tasks.json")[0]
+    assert (task["title"], task["priority"]) == ("Renamed", "High")
+
+
+def test_edit_task_still_rejects_unknown_priority(app):
+    result = run(app, "2", "3", "1", "", "", "Urgent", "Low", "", "", "8", "", "8")
+    assert result.returncode == 0, result.stderr
+    assert read(app, "tasks.json")[0]["priority"] == "Low"
+
+
 def test_delete_project_deletes_only_its_tasks(app):
     result = run(app, "1", "5", "1", "y", "", "8", "", "8")
     assert result.returncode == 0, result.stderr
