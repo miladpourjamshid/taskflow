@@ -6,3 +6,4 @@ venv/
 .env
 .vscode/
 data/
+report_*.txt
