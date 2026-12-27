@@ -106,6 +106,10 @@ Potential next steps include:
 - Richer test coverage and fixtures
 - Test coverage reporting
 
+## License
+
+[MIT](LICENSE)
+
 ## Author
 
 **Milad Pourjamshid**
